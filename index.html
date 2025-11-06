@@ -140,7 +140,12 @@
       classLevel = parseInt(document.getElementById('classLevel').value);
       classSelect.style.display = 'none';
       bgm.volume = 0.4;
-      bgm.play().catch(()=>{});
+      try {
+  bgm.play().catch(err => console.log("Music load skipped:", err));
+} catch(e) {
+  console.log("No music file found, continuing...");
+}
+
       started = true;
       update();
     };
